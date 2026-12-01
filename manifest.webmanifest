@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Tapdim",
+  "short_name": "Tapdim",
+  "description": "Tapdim — tapdığını tap, xidmət və təklifləri kəşf et.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8F7FC",
+  "theme_color": "#6D28D9",
+  "lang": "az",
+  "icons": [
+    {
+      "src": "./tapdim-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./tapdim-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

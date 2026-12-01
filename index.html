@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tapdim — Demo</title>
+<style>
+:root{--purple:#6d28d9;--purple2:#7c3aed;--ink:#21104d;--orange:#ff9a18;--bg:#f8f7fc;--muted:#77718d}
+*{box-sizing:border-box}body{margin:0;background:#ece9f5;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+.phone{max-width:430px;min-height:100vh;margin:auto;background:var(--bg);position:relative;padding:20px 18px 100px;box-shadow:0 8px 40px #21104d22}
+.top{display:flex;justify-content:space-between;align-items:center;margin:18px 0 22px}.brand{display:flex;align-items:center;gap:9px;font-size:28px;font-weight:850;letter-spacing:-1px}.pin{width:35px;height:42px;background:linear-gradient(145deg,#8b5cf6,#5b21b6);border-radius:55% 55% 55% 8%;transform:rotate(-45deg);position:relative}.pin:after{content:"";position:absolute;width:12px;height:12px;border:4px solid white;border-radius:50%;left:9px;top:10px}
+select{border:1px solid #e5def5;border-radius:12px;padding:8px;background:white;color:var(--ink)}
+.location{font-size:13px;color:var(--muted);margin-bottom:14px}.hello{font-size:25px;font-weight:800;margin:0 0 14px}
+.search{background:white;border:1px solid #ebe6f6;border-radius:16px;padding:15px 16px;color:#8a849e;box-shadow:0 5px 18px #4020800c}
+.banner{margin:18px 0;background:linear-gradient(115deg,#5b21b6,#7c3aed 60%,#a855f7);border-radius:22px;padding:21px;color:white;position:relative;overflow:hidden;min-height:155px}
+.banner:after{content:"📣";position:absolute;font-size:76px;right:18px;bottom:8px;transform:rotate(-15deg)}
+.banner h2{margin:0 0 8px;font-size:25px;max-width:230px}.banner p{margin:0 0 16px;max-width:210px;line-height:1.4}
+.cta{border:0;background:var(--orange);color:#24134b;font-weight:800;padding:11px 17px;border-radius:999px;cursor:pointer}
+.section{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section h3{margin:0;font-size:20px}.link{color:var(--purple);font-weight:700;border:0;background:none;cursor:pointer}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cat{background:white;border-radius:16px;padding:13px 5px;text-align:center;font-size:12px;font-weight:700;box-shadow:0 4px 14px #34205d0b}.emoji{font-size:26px;display:block;margin-bottom:7px}.cat:nth-child(4n+1){background:#e7f2ff}.cat:nth-child(4n+2){background:#fff1df}.cat:nth-child(4n+3){background:#e4f8ef}.cat:nth-child(4n){background:#f0eaff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:white;border-radius:17px;overflow:hidden;box-shadow:0 5px 16px #34205d12}.photo{height:105px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#dbeafe,#f3e8ff)}.card:nth-child(2) .photo{background:linear-gradient(135deg,#dcfce7,#fef3c7)}.info{padding:11px}.info b{display:block;font-size:14px}.meta{font-size:12px;color:var(--muted);margin:6px 0}.price{color:var(--purple);font-weight:850}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:76px;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #eee8f7;display:flex;justify-content:space-around;align-items:center;padding-bottom:8px}.nav button{border:0;background:none;color:#77718d;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}.nav .ico{font-size:22px}.nav .active{color:var(--purple);font-weight:800}.nav .add{background:var(--purple);color:white;border:4px solid #ffb02e;border-radius:50%;width:54px;height:54px;margin-top:-26px;font-size:26px}
+.panel{display:none}.panel.show{display:block}.formbox{background:white;border-radius:18px;padding:16px;margin-top:16px;box-shadow:0 5px 18px #34205d0d}.formbox input,.formbox textarea,.formbox select{width:100%;padding:13px;border:1px solid #e5def5;border-radius:12px;margin:8px 0 13px;font:inherit}.formbox label{font-size:13px;font-weight:700}.primary{width:100%;border:0;border-radius:14px;padding:14px;background:var(--purple);color:white;font-weight:800;font-size:15px;cursor:pointer}.notice{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#21104d;color:white;padding:12px 16px;border-radius:12px;display:none;max-width:90%;font-size:13px}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#6D28D9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tapdim">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./tapdim-icon-180.png">
+
+</head>
+<body>
+<div class="phone">
+  <div class="top"><div class="brand"><span class="pin"></span>Tapdim</div><select id="lang" aria-label="Language"><option value="az">AZ</option><option value="ru">RU</option><option value="en">EN</option></select></div>
+  <div class="location" id="location">📍 Tovuz, Azərbaycan</div>
+  <section id="home" class="panel show">
+    <h1 class="hello" data-i="hello">Salam! Nə axtarırsan?</h1>
+    <div class="search" id="search" contenteditable="true" data-i="search">⌕ Məhsul və ya xidmət axtar...</div>
+    <div class="banner"><h2 data-i="banner">Axtardığını tap!</h2><p data-i="bannerText">Elan yarat, təklifləri müqayisə et</p><button class="cta" onclick="show('create')" data-i="start">İndi başla →</button></div>
+    <div class="section"><h3 data-i="categories">Kateqoriyalar</h3><button class="link" onclick="show('searchPanel')" data-i="all">Hamısına bax →</button></div>
+    <div class="categories">
+      <div class="cat"><span class="emoji">🛠️</span><span data-i="repair">Usta</span></div><div class="cat"><span class="emoji">🚗</span><span data-i="transport">Nəqliyyat</span></div><div class="cat"><span class="emoji">🏡</span><span data-i="homeCat">Ev və bağ</span></div><div class="cat"><span class="emoji">💻</span><span data-i="electronics">Elektronika</span></div><div class="cat"><span class="emoji">🎓</span><span data-i="education">Təhsil</span></div><div class="cat"><span class="emoji">💇</span><span data-i="beauty">Gözəllik</span></div><div class="cat"><span class="emoji">🏢</span><span data-i="property">Daşınmaz əmlak</span></div><div class="cat"><span class="emoji">•••</span><span data-i="other">Digər</span></div>
+    </div>
+    <div class="section"><h3 data-i="offers">Yeni təkliflər</h3><button class="link" onclick="show('searchPanel')" data-i="all">Hamısına bax →</button></div>
+    <div class="cards">
+      <div class="card"><div class="photo">🧑‍🔧</div><div class="info"><b data-i="washer">Paltaryuyan təmiri</b><div class="meta">📍 Tovuz</div><div class="price">50 AZN-dən</div></div></div>
+      <div class="card"><div class="photo">🚲</div><div class="info"><b data-i="bike">Velosiped axtarıram</b><div class="meta">📍 Tovuz</div><div class="price">120 AZN</div></div></div>
+    </div>
+  </section>
+  <section id="searchPanel" class="panel"><h1 class="hello" data-i="searchTitle">Axtarış</h1><div class="search" contenteditable="true" data-i="search">⌕ Məhsul və ya xidmət axtar...</div><div class="formbox"><b data-i="popular">Populyar axtarışlar</b><p>🔧 Usta · 🚗 Taksi · 🏠 Kirayə ev · 💻 Kompüter</p></div></section>
+  <section id="create" class="panel"><h1 class="hello" data-i="createTitle">Nəyə ehtiyacın var?</h1><div class="formbox"><label data-i="requestName">Nə axtarırsan?</label><input id="reqTitle" placeholder="Məsələn: Telefon təmiri"><label data-i="description">Ətraflı təsvir</label><textarea id="reqDesc" rows="3" placeholder="Nəyə ehtiyacın olduğunu yaz..."></textarea><label data-i="budget">Büdcə (AZN)</label><input id="reqBudget" type="number" placeholder="50"><label data-i="city">Şəhər</label><input value="Tovuz" id="reqCity"><button class="primary" onclick="submitRequest()" data-i="publish">Elanı dərc et</button><p class="notice" data-i="demoNote">Demo versiya: elan yalnız bu ekranda nümayiş üçün yaradılır.</p></div></section>
+  <section id="messages" class="panel"><h1 class="hello" data-i="messages">Mesajlar</h1><div class="formbox">💬 <b data-i="noMessages">Hələ mesaj yoxdur</b><p class="notice" data-i="chatNote">Təklif aldıqdan sonra söhbətləriniz burada görünəcək.</p></div></section>
+  <section id="profile" class="panel"><h1 class="hello" data-i="profile">Profil</h1><div class="formbox"><div style="font-size:40px">👤</div><b data-i="guest">Qonaq istifadəçi</b><p class="notice" data-i="profileNote">Demo profil. Qeydiyyat real versiyada əlavə olunacaq.</p></div></section>
+</div>
+<nav class="nav">
+<button class="active" onclick="show('home',this)"><span class="ico">⌂</span><span data-i="home">Ana səhifə</span></button>
+<button onclick="show('searchPanel',this)"><span class="ico">⌕</span><span data-i="searchNav">Axtarış</span></button>
+<button class="add" onclick="show('create',this)">＋</button>
+<button onclick="show('messages',this)"><span class="ico">▢</span><span data-i="messagesNav">Mesajlar</span></button>
+<button onclick="show('profile',this)"><span class="ico">♙</span><span data-i="profileNav">Profil</span></button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const dict={
+az:{hello:"Salam! Nə axtarırsan?",search:"⌕ Məhsul və ya xidmət axtar...",banner:"Axtardığını tap!",bannerText:"Elan yarat, təklifləri müqayisə et",start:"İndi başla →",categories:"Kateqoriyalar",all:"Hamısına bax →",repair:"Usta",transport:"Nəqliyyat",homeCat:"Ev və bağ",electronics:"Elektronika",education:"Təhsil",beauty:"Gözəllik",property:"Daşınmaz əmlak",other:"Digər",offers:"Yeni təkliflər",washer:"Paltaryuyan təmiri",bike:"Velosiped axtarıram",home:"Ana səhifə",searchNav:"Axtarış",messagesNav:"Mesajlar",profileNav:"Profil",searchTitle:"Axtarış",popular:"Populyar axtarışlar",createTitle:"Nəyə ehtiyacın var?",requestName:"Nə axtarırsan?",description:"Ətraflı təsvir",budget:"Büdcə (AZN)",city:"Şəhər",publish:"Elanı dərc et",demoNote:"Demo versiya: elan yalnız bu ekranda nümayiş üçün yaradılır.",messages:"Mesajlar",noMessages:"Hələ mesaj yoxdur",chatNote:"Təklif aldıqdan sonra söhbətləriniz burada görünəcək.",profile:"Profil",guest:"Qonaq istifadəçi",profileNote:"Demo profil. Qeydiyyat real versiyada əlavə olunacaq.",created:"Demo elan yaradıldı: ",empty:"Zəhmət olmasa, nə axtardığını yaz.",location:"📍 Tovuz, Azərbaycan"},
+ru:{hello:"Привет! Что ищешь?",search:"⌕ Найти товар или услугу...",banner:"Найди то, что ищешь!",bannerText:"Создавай заявки и сравнивай предложения",start:"Начать →",categories:"Категории",all:"Смотреть все →",repair:"Мастер",transport:"Транспорт",homeCat:"Дом и сад",electronics:"Электроника",education:"Образование",beauty:"Красота",property:"Недвижимость",other:"Другое",offers:"Новые предложения",washer:"Ремонт стиральной машины",bike:"Ищу велосипед",home:"Главная",searchNav:"Поиск",messagesNav:"Чаты",profileNav:"Профиль",searchTitle:"Поиск",popular:"Популярные запросы",createTitle:"Что тебе нужно?",requestName:"Что ищешь?",description:"Подробное описание",budget:"Бюджет (AZN)",city:"Город",publish:"Опубликовать заявку",demoNote:"Демо: заявка создаётся только для показа на этом экране.",messages:"Сообщения",noMessages:"Пока нет сообщений",chatNote:"Здесь появятся переписки после получения предложений.",profile:"Профиль",guest:"Гость",profileNote:"Демо-профиль. Регистрация появится в полной версии.",created:"Демо-заявка создана: ",empty:"Напиши, что именно ищешь.",location:"📍 Товуз, Азербайджан"},
+en:{hello:"Hi! What are you looking for?",search:"⌕ Search for a product or service...",banner:"Find what you need!",bannerText:"Post a request and compare offers",start:"Get started →",categories:"Categories",all:"See all →",repair:"Repair",transport:"Transport",homeCat:"Home & garden",electronics:"Electronics",education:"Education",beauty:"Beauty",property:"Property",other:"Other",offers:"New offers",washer:"Washing machine repair",bike:"Looking for a bicycle",home:"Home",searchNav:"Search",messagesNav:"Chats",profileNav:"Profile",searchTitle:"Search",popular:"Popular searches",createTitle:"What do you need?",requestName:"What are you looking for?",description:"Description",budget:"Budget (AZN)",city:"City",publish:"Publish request",demoNote:"Demo: your request is only created for display on this screen.",messages:"Messages",noMessages:"No messages yet",chatNote:"Your conversations will appear here after you receive offers.",profile:"Profile",guest:"Guest user",profileNote:"Demo profile. Sign-up will be added in the full version.",created:"Demo request created: ",empty:"Please enter what you are looking for.",location:"📍 Tovuz, Azerbaijan"}};
+function lang(){return document.getElementById('lang').value}
+function applyLang(){let d=dict[lang()];document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(d[k])el.textContent=d[k]});document.getElementById('location').textContent=d.location}
+document.getElementById('lang').addEventListener('change',applyLang);
+function show(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{let idx={home:0,searchPanel:1,create:2,messages:3,profile:4}[id];document.querySelectorAll('.nav button')[idx]?.classList.add('active')}}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2800)}
+function submitRequest(){let title=document.getElementById('reqTitle').value.trim();if(!title){toast(dict[lang()].empty);return}toast(dict[lang()].created+title);document.getElementById('reqTitle').value='';document.getElementById('reqDesc').value='';document.getElementById('reqBudget').value='';}
+applyLang();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body></html>
